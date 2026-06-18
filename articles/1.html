@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>10年全正收益，是怎么做到的 — 双木有森</title>
+<style>
+:root { --red: #9B1B30; --red-light: #FDF2F3; --gold: #C9A84C; --bg: #FAFAF7; --text: #2C2C2A; --muted: #888; --card: #FFFFFF; }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family: -apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',serif; background:var(--bg); color:var(--text); line-height:1.85; }
+article { max-width:700px; margin:0 auto; padding:48px 20px 60px; }
+h1 { font-size:22px; font-weight:700; margin-bottom:8px; }
+.date { font-size:13px; color:var(--muted); margin-bottom:32px; }
+p { font-size:15px; margin-bottom:16px; color:#444; }
+h2 { font-size:17px; font-weight:600; margin:32px 0 12px; }
+hr { border:none; border-top:1px solid #EBE8E0; margin:32px 0; }
+.footer-text { font-size:12px; color:var(--muted); margin-top:40px; padding-top:20px; border-top:1px solid #EBE8E0; }
+.footer-text a { color:var(--red); text-decoration:none; }
+.back { font-size:13px; color:var(--red); text-decoration:none; display:inline-block; margin-bottom:24px; }
+
+.simulator { background:var(--card); border-radius:12px; padding:24px 20px; margin:24px 0; box-shadow:0 1px 3px rgba(0,0,0,0.05); border:1px solid #EBE8E0; }
+.sim-title { font-size:15px; font-weight:600; margin-bottom:4px; }
+.sim-sub { font-size:12px; color:var(--muted); margin-bottom:20px; }
+
+.allocation-row { display:flex; gap:20px; margin-bottom:24px; flex-wrap:wrap; }
+.alloc-col { flex:1; min-width:200px; }
+.alloc-col h4 { font-size:13px; margin-bottom:12px; color:var(--muted); }
+.asset-row { display:flex; align-items:center; gap:10px; margin-bottom:10px; padding:8px 12px; border-radius:8px; background:var(--bg); }
+.asset-icon { width:32px; height:32px; border-radius:6px; display:flex; align-items:center; justify-content:center; font-size:14px; font-weight:700; flex-shrink:0; }
+.asset-name { font-size:13px; width:36px; flex-shrink:0; }
+.asset-slider { flex:1; accent-color:var(--red); }
+.asset-pct { font-size:13px; font-weight:600; width:36px; text-align:right; flex-shrink:0; }
+.icon-stock { background:#FDF2F3; color:var(--red); }
+.icon-bond { background:#FBF6EB; color:#854F0B; }
+.icon-comm { background:#F0F4E8; color:#3B6D11; }
+
+.risk-bars { display:flex; flex-direction:column; gap:10px; }
+.risk-bar-row { display:flex; align-items:center; gap:10px; }
+.risk-bar-label { font-size:11px; color:var(--muted); width:28px; text-align:right; }
+.risk-bar-track { flex:1; height:20px; border-radius:10px; background:#F0F0EC; position:relative; overflow:hidden; }
+.risk-bar-fill { height:100%; border-radius:10px; transition:width 0.3s; display:flex; align-items:center; padding-left:8px; }
+.risk-bar-pct { font-size:10px; color:#fff; font-weight:600; }
+.bar-stock { background:var(--red); }
+.bar-bond { background:#C9A84C; }
+.bar-comm { background:#688C38; }
+
+.insight-box { background:var(--red-light); border-left:3px solid var(--red); padding:12px 16px; border-radius:0 8px 8px 0; margin-top:16px; font-size:13px; color:var(--text); line-height:1.7; }
+
+@media (max-width:480px) {
+  .allocation-row { flex-direction:column; gap:16px; }
+  .simulator { padding:16px 14px; }
+}
+</style>
+</head>
+<body>
+<article>
+<a class="back" href="../">← 双木有森</a>
+<h1>10年全正收益，是怎么做到的</h1>
+<p class="date">双木有森 · 投资研究笔记</p>
+
+<p>如果有人跟你说，有一种策略过去10年，每一年都是正收益——2015年股灾、2018年大熊、2022年全面下跌，全算进去，还是每年都赚。</p>
+<p>你信吗？</p>
+<p>我第一次看到这个数据的时候，也不信。但翻完历史回测，确实如此。</p>
+<p>后来我想明白了一件事：这不是运气，是数学。而且这个数学，每个人都能理解。</p>
+
+<hr>
+
+<h2>先说一个很多人搞错的事</h2>
+<p>"不要把鸡蛋放在一个篮子里"——这句话谁都知道。</p>
+<p>但大多数人做分散化，只做了一半。</p>
+<p>最常见的做法是：把钱分成几份，买不同的股票。觉得这就是分散了。</p>
+<p>问题是，暴跌的时候，所有股票一起跌。你以为分散了，其实没有。2015年6月，整个A股千股跌停，你买10只还是100只，没有本质区别。</p>
+<p>真正的分散，不是买不同的股票，是买在经济不同阶段各自表现好的东西。</p>
+<p>这个区别很重要。下面展开说。</p>
+
+<hr>
+
+<h2>经济有四季，每种季节都有好资产</h2>
+<p>经济这个东西，说复杂很复杂，说简单也简单。它就像四季轮转，基本就四种状态。</p>
+<p>经济好的时候，股票涨。这不难理解——企业赚钱，股价跟着上去。</p>
+<p>经济差、通胀也低的时候，利率债涨。因为央行会降息放水，债券价格跟着上去。</p>
+<p>通胀高的时候，商品涨。原材料涨价，大宗商品直接受益。</p>
+<p>关键来了——没有一种资产在所有季节都表现好，但总有一种资产在当前季节表现好。</p>
+<p>那你如果把股票、债券、商品都买了呢？不管经济走到哪个季节，总有资产在赚钱来弥补其他资产的亏损。</p>
+<p>这就是"全天候"的意思。不用猜明天是晴天还是雨天。</p>
+
+<hr>
+
+<h2>但这里有一个坑，亲手试试就懂了</h2>
+<p>很多人听到这里会说：好，那我股票三分之一、债券三分之一、商品三分之一，总行了吧？</p>
+<p>不太行。下面这个工具你拖一下就懂了——<b>金额一样，风险贡献完全不一样。</b></p>
+
+<!-- Interactive: Risk Contribution Dragger -->
+<div class="simulator">
+  <div class="sim-title">风险贡献拖拽器</div>
+  <div class="sim-sub">拖动三个滑块分配金额，右边会显示每类资产实际贡献了多少风险。试试你会发现——金额均分时，风险全集中在股票。</div>
+
+  <div class="allocation-row">
+    <div class="alloc-col">
+      <h4>金额分配</h4>
+      <div class="asset-row">
+        <div class="asset-icon icon-stock">股</div>
+        <span class="asset-name">股票</span>
+        <input type="range" class="asset-slider" id="stockAmt" min="5" max="90" value="33" data-vol="18">
+        <span class="asset-pct" id="stockPct">33%</span>
+      </div>
+      <div class="asset-row">
+        <div class="asset-icon icon-bond">债</div>
+        <span class="asset-name">债券</span>
+        <input type="range" class="asset-slider" id="bondAmt" min="5" max="90" value="34" data-vol="3">
+        <span class="asset-pct" id="bondPct">34%</span>
+      </div>
+      <div class="asset-row">
+        <div class="asset-icon icon-comm">商</div>
+        <span class="asset-name">商品</span>
+        <input type="range" class="asset-slider" id="commAmt" min="5" max="90" value="33" data-vol="12">
+        <span class="asset-pct" id="commPct">33%</span>
+      </div>
+    </div>
+
+    <div class="alloc-col">
+      <h4>风险贡献</h4>
+      <div class="risk-bars" id="riskBars">
+        <div class="risk-bar-row">
+          <span class="risk-bar-label">股票</span>
+          <div class="risk-bar-track"><div class="risk-bar-fill bar-stock" style="width:84%"><span class="risk-bar-pct">84%</span></div></div>
+        </div>
+        <div class="risk-bar-row">
+          <span class="risk-bar-label">债券</span>
+          <div class="risk-bar-track"><div class="risk-bar-fill bar-bond" style="width:5%"><span class="risk-bar-pct">5%</span></div></div>
+        </div>
+        <div class="risk-bar-row">
+          <span class="risk-bar-label">商品</span>
+          <div class="risk-bar-track"><div class="risk-bar-fill bar-comm" style="width:11%"><span class="risk-bar-pct">11%</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="insight-box" id="insight">
+    💡 <b>金额均分33/33/34，股票的风险贡献高达84%。</b> 这就是问题——你以为分散了，实际上100万里有84万的风险来自股票。真跌起来，跟满仓股票差别不大。
+  </div>
+</div>
+
+<script>
+(function(){
+  const stockS = document.getElementById('stockAmt');
+  const bondS = document.getElementById('bondAmt');
+  const commS = document.getElementById('commAmt');
+  const insight = document.getElementById('insight');
+
+  function update(){
+    let s = parseInt(stockS.value);
+    let b = parseInt(bondS.value);
+    let c = parseInt(commS.value);
+    const total = s + b + c;
+    s = Math.round(s/total*100); b = Math.round(b/total*100); c = 100 - s - b;
+    if(c<0){ if(b>0) b+=c; else s+=c; c=0; }
+
+    document.getElementById('stockPct').textContent = s+'%';
+    document.getElementById('bondPct').textContent = b+'%';
+    document.getElementById('commPct').textContent = c+'%';
+
+    const volS = 18, volB = 3, volC = 12;
+    const riskS = (s/100) * volS;
+    const riskB = (b/100) * volB;
+    const riskC = (c/100) * volC;
+    const riskTotal = riskS + riskB + riskC;
+    const pS = Math.round(riskS/riskTotal*100);
+    const pB = Math.round(riskB/riskTotal*100);
+    const pC = 100 - pS - pB;
+
+    document.querySelector('.bar-stock').style.width = pS+'%';
+    document.querySelector('.bar-stock .risk-bar-pct').textContent = pS+'%';
+    document.querySelector('.bar-bond').style.width = pB+'%';
+    document.querySelector('.bar-bond .risk-bar-pct').textContent = pB+'%';
+    document.querySelector('.bar-comm').style.width = pC+'%';
+    document.querySelector('.bar-comm .risk-bar-pct').textContent = pC+'%';
+
+    let msg;
+    if(pS > 70){
+      msg = ['🔴 <b>股票风险贡献高达'+pS+'%。</b>金额均分不等于风险均分——你本质是在满仓赌A股。'];
+    } else if(pS < 40){
+      msg = ['🟢 <b>不错！风险贡献接近均衡。</b>股票:'+pS+'% | 债券:'+pB+'% | 商品:'+pC+'%。这就是风险平价的思路——不是金额均分，是风险均分。'];
+    } else {
+      msg = ['🟡 <b>股票风险贡献'+pS+'%，偏高。</b>想更均衡的话，把债券比例提到70%以上——债券波动低，需要大仓位才能贡献和其他资产相当的风险。'];
+    }
+
+    let sText = pS>=60?'大量':'少量', bText = pB>=60?'大量':'少量';
+    let explanation = '（股票年化波动≈18%，债券≈3%，商品≈12%）';
+    insight.innerHTML = '💡 '+msg[0]+'<br><small style="color:var(--muted)">'+explanation+'</small>';
+  }
+
+  stockS.addEventListener('input', update);
+  bondS.addEventListener('input', update);
+  commS.addEventListener('input', update);
+  update();
+})();
+</script>
+
+<p>所以风险平价的做法是：<b>按风险来配，不按金额来配。</b></p>
+<p>具体来说，债券要占40%到80%的金额。看着很多对吧？但因为债券波动低，它的风险贡献其实跟那10%-30%的股票差不多。</p>
+<p>说白了就是：用大量低波动的东西打底仓，用少量高波动的东西博收益。整体波动被压下来了，但长期收益并不差。</p>
+<p>说句实在的，我第一次搞懂这个逻辑的时候，觉得之前做投资都白做了。</p>
+
+<hr>
+
+<h2>说说为什么能做到10年全正</h2>
+<p>第一个原因，低相关性。</p>
+<p>股票跌的时候，利率债通常涨——大家慌了往安全资产跑。商品涨的时候，往往是通胀预期起来，股票也不一定差。这种东方不亮西方亮的效果，你只拿股票是感受不到的。</p>
+<p>第二个原因，债券的压舱石效应。</p>
+<p>组合里债券占大头，看着不性感，但它是基本盘。过去10年中国利率债每年稳稳地贡献几个点的收益，不起眼，但它保证了：就算其他资产都在亏，底仓还有进账。很多人在暴风雨里被吹得东倒西歪的时候，这个底仓就是你的锚。</p>
+<p>第三个原因，超额收益的叠加。</p>
+<p>纯被动配比本身已经能跑出一个不错的长期曲线。如果每类资产上再通过交易能力做出一些超额——那整体结果会更好看。当然这是锦上添花，不是基本盘。基本盘是刚才说的那两条。</p>
+
+<hr>
+
+<h2>坦白讲，也有不行的时候</h2>
+<p>没有任何策略是完美的。</p>
+<p>风险平价最怕的情况是：流动性突然蒸发，股债商品一起跌。平时它们是低相关的，但极端情况下可能"相关"了——这在今年3月就发生过一次。美伊冲突升级，市场恐慌，三类资产共振下跌了一小段。</p>
+<p>好在通常持续很短。因为一旦出现这种情况，央行基本都会注入流动性。</p>
+<p>但这个风险你要知道。如果你听到"10年全正"就觉得稳赚不赔，那不是我的意思。短期回撤会发生，长期正收益的逻辑不会因为短期波动就变了。</p>
+
+<hr>
+
+<h2>三个实在的建议</h2>
+<p>就算你不打算做什么配置，这套思维方式也值得拿走。</p>
+<p>一、永远持有一点低相关资产。如果你满仓股票，本质上是在赌经济永远向上。问问自己：万一呢？</p>
+<p>二、关注风险，不是金额。1万块的股票和1万块的国债，风险贡献天差地别。金额分散了，不等于风险分散了。这个坑我踩过。</p>
+<p>三、别择时。<b>风险平价最大的好处是"不需要预测经济走势"。</b>你不需要判断明天是涨是跌，因为你的组合在大多数场景下都能扛住。不择时这件事，听着简单，做到很难。但做到了，你已经赢了大多数人。</p>
+
+<div class="footer-text">
+<p>以上为个人研究笔记，不构成投资建议。</p>
+<p>对资产配置和风险平价策略有想法的，扫码加微信聊聊。</p>
+<p><a href="../">回到主页</a></p>
+</div>
+</article>
+</body>
+</html>

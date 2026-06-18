@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>别问能赚多少，先问能亏多少 — 双木有森</title>
+<style>
+:root { --red: #9B1B30; --red-light: #FDF2F3; --gold: #C9A84C; --bg: #FAFAF7; --text: #2C2C2A; --muted: #888; --card: #FFFFFF; }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family: -apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',serif; background:var(--bg); color:var(--text); line-height:1.85; }
+article { max-width:700px; margin:0 auto; padding:48px 20px 60px; }
+h1 { font-size:22px; font-weight:700; margin-bottom:8px; }
+.date { font-size:13px; color:var(--muted); margin-bottom:32px; }
+p { font-size:15px; margin-bottom:16px; color:#444; }
+h2 { font-size:17px; font-weight:600; margin:32px 0 12px; }
+hr { border:none; border-top:1px solid #EBE8E0; margin:32px 0; }
+.footer-text { font-size:12px; color:var(--muted); margin-top:40px; padding-top:20px; border-top:1px solid #EBE8E0; }
+.footer-text a { color:var(--red); text-decoration:none; }
+.back { font-size:13px; color:var(--red); text-decoration:none; display:inline-block; margin-bottom:24px; }
+
+.simulator { background:var(--card); border-radius:12px; padding:24px 20px; margin:24px 0; box-shadow:0 1px 3px rgba(0,0,0,0.05); border:1px solid #EBE8E0; }
+.sim-title { font-size:15px; font-weight:600; margin-bottom:4px; }
+.sim-sub { font-size:12px; color:var(--muted); margin-bottom:20px; }
+
+.year-grid { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:16px; }
+.year-item { background:var(--bg); border-radius:8px; padding:12px 10px; text-align:center; min-width:80px; flex:1; }
+.year-label { font-size:10px; color:var(--muted); margin-bottom:4px; }
+.year-val { font-size:15px; font-weight:700; border:none; background:transparent; text-align:center; width:60px; font-family:inherit; color:var(--text); outline:none; border-bottom:2px solid transparent; transition:border-color 0.2s; }
+.year-val:focus { border-bottom-color:var(--red); }
+.year-pct { font-size:11px; color:var(--muted); }
+
+.summary-row { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:20px 0; }
+.summary-card { text-align:center; padding:14px 8px; border-radius:8px; background:var(--bg); }
+.summary-card.highlight { background:var(--red-light); }
+.summary-label { font-size:11px; color:var(--muted); margin-bottom:4px; }
+.summary-val { font-size:20px; font-weight:700; }
+.profit { color:#3B6D11; }
+.loss { color:var(--red); }
+
+.bar-visual { margin:16px 0; }
+.visual-row { display:flex; align-items:center; gap:8px; margin-bottom:6px; font-size:12px; }
+.visual-row .label { width:60px; text-align:right; color:var(--muted); flex-shrink:0; }
+.visual-row .track { flex:1; height:16px; border-radius:8px; background:#F0F0EC; position:relative; overflow:hidden; }
+.visual-row .fill { height:100%; border-radius:8px; display:flex; align-items:center; padding-left:8px; font-size:9px; color:#fff; font-weight:600; transition:width 0.3s; }
+
+.insight-box { background:var(--red-light); border-left:3px solid var(--red); padding:12px 16px; border-radius:0 8px 8px 0; margin-top:16px; font-size:13px; color:var(--text); line-height:1.7; }
+
+.btn-row { display:flex; gap:8px; margin-bottom:12px; flex-wrap:wrap; }
+.btn { padding:6px 14px; border:1.5px solid #DDD; border-radius:6px; background:var(--card); cursor:pointer; font-size:12px; font-family:inherit; transition:all 0.2s; }
+.btn:hover { border-color:var(--red); background:var(--red-light); }
+.btn.primary { background:var(--red); color:#fff; border-color:var(--red); }
+.btn.primary:hover { opacity:0.9; }
+
+@media (max-width:480px) {
+  .year-grid { gap:6px; }
+  .year-item { padding:8px 6px; min-width:60px; }
+  .year-val { font-size:13px; width:48px; }
+  .simulator { padding:16px 14px; }
+  .summary-row { gap:8px; }
+  .summary-val { font-size:17px; }
+}
+</style>
+</head>
+<body>
+<article>
+<a class="back" href="../">← 双木有森</a>
+<h1>别问能赚多少，先问能亏多少</h1>
+<p class="date">双木有森 · 投资研究笔记</p>
+
+<p>大多数人聊投资，第一个问题是"能赚多少"。</p>
+<p>这是个顺序错误。</p>
+
+<hr>
+
+<h2>一个简单的算术</h2>
+<p>假如你有100万。第一年赚了50%，变成150万。第二年亏了30%，变成105万。两年下来只赚了5万——年化不到2.5%。</p>
+<p>换个顺序。第一年亏30%，剩70万。第二年赚50%，变回105万。结果一样。</p>
+<p>问题出在哪？出在百分比是不对等的。亏50%需要赚100%才回本。亏得越多，回本越难。</p>
+<p>所以投资这件事，控制亏损比追求收益重要得多——不是因为胆小，是因为数学。</p>
+<p>不信？下面自己动手试。</p>
+
+<!-- Interactive: Drawdown Calculator -->
+<div class="simulator">
+  <div class="sim-title">回撤复利计算器</div>
+  <div class="sim-sub">本金100万。点击年份数字直接输入任意涨跌幅，看看最终剩下多少。也可以点"试试手气"随机生成一组牛熊交替年份。</div>
+
+  <div class="btn-row">
+    <button class="btn" onclick="preset('bull')">连续牛市</button>
+    <button class="btn" onclick="preset('bear')">连续熊市</button>
+    <button class="btn" onclick="preset('mix')">牛熊交替</button>
+    <button class="btn primary" onclick="randomize()">🎲 试试手气</button>
+    <button class="btn" onclick="reset()">重置</button>
+  </div>
+
+  <div class="year-grid" id="yearGrid"></div>
+
+  <div class="summary-row">
+    <div class="summary-card highlight"><div class="summary-label">最终剩余</div><div class="summary-val" id="finalVal">--</div></div>
+    <div class="summary-card"><div class="summary-label">年化收益</div><div class="summary-val" id="annualVal">--</div></div>
+    <div class="summary-card"><div class="summary-label">回本需涨</div><div class="summary-val" id="recoverVal">--</div></div>
+  </div>
+
+  <div class="bar-visual" id="barVisual"></div>
+  <div class="insight-box" id="insight"></div>
+</div>
+
+<script>
+(function(){
+  const N = 10;
+  let years = [];
+  const grid = document.getElementById('yearGrid');
+
+  function initYears(vals){
+    years = vals.slice();
+    render();
+  }
+
+  function render(){
+    grid.innerHTML = '';
+    let nav = 100;
+    let peak = 100;
+    let maxDD = 0;
+    let cumReturn = 0;
+
+    for(let i=0;i<N;i++){
+      const r = years[i];
+      const before = Math.round(nav);
+      nav *= (1 + r/100);
+      const after = Math.round(nav);
+      if(nav > peak) peak = nav;
+      const dd = (nav/peak - 1)*100;
+      if(dd < maxDD) maxDD = dd;
+
+      const div = document.createElement('div');
+      div.className = 'year-item';
+      div.innerHTML = `<div class="year-label">第${i+1}年</div>
+        <input class="year-val" data-idx="${i}" value="${r>0?'+':''}${r}%" style="color:${r>=0?'#3B6D11':'var(--red)'}">
+        <div class="year-pct">${Math.round(nav)}万</div>`;
+      grid.appendChild(div);
+    }
+
+    document.querySelectorAll('.year-val').forEach(inp=>{
+      inp.addEventListener('input',function(){
+        const raw = this.value.replace(/[^0-9.\-+]/g,'');
+        const v = parseFloat(raw);
+        if(!isNaN(v)){
+          const idx = parseInt(this.dataset.idx);
+          years[idx] = Math.max(-99,Math.min(200,v));
+          render();
+        }
+      });
+      inp.addEventListener('blur',function(){ render(); });
+      inp.addEventListener('keydown',function(e){ if(e.key==='Enter'){ this.blur(); } });
+    });
+
+    const final = Math.round(nav);
+    const yrs = N;
+    const annual = (Math.pow(nav/100, 1/yrs)-1)*100;
+    const worstYear = Math.min(...years);
+    const needsRecover = final < 100 ? Math.round(((100/final)-1)*100) : 0;
+
+    document.getElementById('finalVal').innerHTML = '<span class="'+(final>=100?'profit':'loss')+'">'+final+'万</span>';
+    document.getElementById('annualVal').innerHTML = '<span class="'+(annual>=0?'profit':'loss')+'">'+(annual>=0?'+':'')+annual.toFixed(1)+'%</span>';
+    document.getElementById('recoverVal').textContent = needsRecover>0 ? '需涨'+needsRecover+'%' : '--';
+
+    const barV = document.getElementById('barVisual');
+    let barHTML = '';
+    for(let i=0;i<N;i++){
+      const r = years[i];
+      const fillW = Math.min(100,Math.abs(r)*2);
+      barHTML += '<div class="visual-row"><span class="label">第'+(i+1)+'年</span><div class="track"><div class="fill" style="width:'+fillW+'%;background:'+(r>=0?'#688C38':'var(--red)')+'">'+r+'%</div></div></div>';
+    }
+    barV.innerHTML = barHTML;
+
+    let msg;
+    if(maxDD < -30){
+      msg = '🔴 <b>最大回撤超过30%，最终只剩下'+final+'万。</b><br>回撤一旦超过30%，后面的复利效应就断了——你不仅亏了钱，更亏了时间。';
+    } else if(maxDD < -15){
+      msg = '🟡 <b>最大回撤'+maxDD.toFixed(0)+'%。</b>不算小。注意最差的那一年——如果它发生在你刚入场的时候，心态最容易崩。';
+    } else if(maxDD > -5 && annual > 5){
+      msg = '🟢 <b>回撤控制得不错，最大仅'+maxDD.toFixed(0)+'%。</b>曲线平滑、睡得着觉、长期复利没有断过。这就是"先控制回撤"的价值。';
+    } else {
+      msg = '⚪ 你可以自己改每个年份的数字，看看不同情况下最终的结果差异有多大。';
+    }
+
+    const needsExpl = needsRecover > 0
+      ? '<br><small style="color:var(--muted)">⏳ 注意：你需要涨<b>'+needsRecover+'%</b>才能回到本金100万。这就是回撤的复利惩罚。</small>'
+      : '';
+    document.getElementById('insight').innerHTML = '💡 '+msg + needsExpl;
+  }
+
+  window.preset = function(type){
+    if(type==='bull') initYears([25,20,15,10,15,30,10,5,20,15]);
+    if(type==='bear') initYears([-10,-25,-5,-30,-15,-10,-20,-5,-25,-10]);
+    if(type==='mix')  initYears([50,-30,40,-20,30,-15,25,-10,20,-5]);
+  };
+
+  window.randomize = function(){
+    const arr = [];
+    for(let i=0;i<N;i++){
+      const up = Math.random();
+      const mag = Math.random()*40;
+      arr.push(Math.round(up>0.55 ? mag : -mag));
+    }
+    initYears(arr);
+  };
+
+  window.reset = function(){
+    initYears([20,10,15,-5,25,-10,30,-15,10,5]);
+  };
+
+  reset();
+})();
+</script>
+
+<hr>
+
+<h2>大多数人的框架是反的</h2>
+<p>我问过不少朋友同一个问题：你买一个东西的时候，最先想的是什么？</p>
+<p>八成的人回答：预期收益多少。</p>
+<p>只有两成的人先问：最坏情况下我会亏多少。</p>
+<p>这跟选基金是一个逻辑。大部分人打开看的第一个数字是"年化收益率"。我打开看的第一个数字是"最大回撤"。</p>
+<p>说句可能得罪人的：如果最大回撤你接受不了，年化收益再高都没用。因为你大概率会在回撤最深的那个月卖掉。</p>
+
+<hr>
+
+<h2>回撤比收益更值得花时间</h2>
+<p>一个策略如果有很高的收益但回撤也不小，它其实是在考验你的人性。别人贪婪的时候你恐惧——这句话说起来容易，做起来没那么简单。</p>
+<p>真正好的策略，是让你不需要跟自己的人性对抗。</p>
+<p>回撤控制到你能接受的程度，收益不错但不需要靠胆量扛——这才是合理的状态。</p>
+<p>剩下的时间你不用研究涨跌，不用看K线，只管该干嘛干嘛。</p>
+
+<hr>
+
+<h2>一个参考方向</h2>
+<p>市场上确实有一种思路，是通过把股票、债券、商品按风险均衡地配在一起，让整体波动变得很低。就算某类资产在跌，其他资产的收益会来对冲。</p>
+<p>这种东西不追求某一年特别惊艳，它追求的是每年都有进账，而且回撤控制在你能睡着觉的水平。</p>
+<p>我花了很多时间研究这个方向。不为别的，就因为我觉得控制回撤才是投资的第一件事。</p>
+
+<div class="footer-text">
+<p>以上为个人研究笔记，不构成投资建议。</p>
+<p>对风险控制和低波动策略感兴趣？扫码加微信聊聊。</p>
+<p><a href="../">回到主页</a></p>
+</div>
+</article>
+</body>
+</html>

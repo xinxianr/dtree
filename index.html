@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>双木有森 — 不猜涨跌，只管穿越</title>
+<style>
+  :root {
+    --red: #9B1B30;
+    --red-dark: #6B1220;
+    --red-light: #FDF2F3;
+    --gold: #C9A84C;
+    --gold-light: #FBF6EB;
+    --bg: #FAFAF7;
+    --white: #FFFFFF;
+    --text: #2C2C2A;
+    --text-muted: #888;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', serif; background: var(--bg); color: var(--text); line-height: 1.7; }
+
+  .hero { background: linear-gradient(135deg, #5A0D18 0%, #8B1A2B 40%, #6B1220 100%); color: #fff; padding: 64px 24px 52px; text-align: center; position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; top: -40%; right: -20%; width: 300px; height: 300px; border-radius: 50%; background: rgba(255,255,255,0.03); }
+  .hero::after { content: ''; position: absolute; bottom: -30%; left: -10%; width: 240px; height: 240px; border-radius: 50%; background: rgba(255,255,255,0.03); }
+  .hero .brand { font-size: 32px; font-weight: 700; letter-spacing: 6px; margin-bottom: 4px; position: relative; }
+  .hero .brand-line { width: 40px; height: 2px; background: var(--gold); margin: 16px auto; position: relative; }
+  .hero .brand-sub { font-size: 12px; color: rgba(255,255,255,0.45); letter-spacing: 3px; margin-bottom: 24px; position: relative; }
+  .hero .slogan { font-size: 17px; color: rgba(255,255,255,0.88); font-weight: 300; letter-spacing: 2px; position: relative; }
+
+  .container { max-width: 640px; margin: 0 auto; padding: 0 20px; }
+
+  .section { padding: 40px 0; }
+  .section-label { display: inline-block; font-size: 13px; color: var(--red); letter-spacing: 3px; font-weight: 600; margin-bottom: 20px; position: relative; padding-bottom: 6px; }
+  .section-label::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 2px; background: var(--red); opacity: 0.3; }
+
+  .about-text { font-size: 15px; color: #444; line-height: 1.9; }
+  .about-text p { margin-bottom: 14px; }
+
+  .belief-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .belief-item { background: var(--white); border-radius: 10px; padding: 22px 18px; box-shadow: 0 1px 2px rgba(0,0,0,0.04); border-left: 3px solid var(--red); transition: transform 0.2s, box-shadow 0.2s; }
+  .belief-item:hover { transform: translateY(-2px); box-shadow: 0 3px 12px rgba(0,0,0,0.06); }
+  .belief-item .icon { width: 32px; height: 32px; border-radius: 8px; background: var(--red-light); color: var(--red); display: flex; align-items: center; justify-content: center; font-size: 16px; margin-bottom: 10px; }
+  .belief-item h3 { font-size: 15px; font-weight: 600; margin-bottom: 4px; color: var(--text); }
+  .belief-item p { font-size: 12px; color: var(--text-muted); line-height: 1.6; }
+
+  .article-list { display: flex; flex-direction: column; gap: 10px; }
+  .article-card { background: var(--white); border-radius: 10px; padding: 20px; box-shadow: 0 1px 2px rgba(0,0,0,0.04); transition: transform 0.2s, box-shadow 0.2s; }
+  .article-card a { text-decoration: none; color: inherit; display: block; }
+  .article-card:hover { transform: translateY(-2px); box-shadow: 0 3px 12px rgba(0,0,0,0.06); }
+  .article-tag { display: inline-block; font-size: 10px; padding: 3px 8px; border-radius: 3px; font-weight: 500; margin-bottom: 8px; }
+  .tag-core { background: var(--red-light); color: var(--red); }
+  .tag-method { background: #F0F4E8; color: #3B6D11; }
+  .tag-market { background: var(--gold-light); color: #854F0B; }
+  .article-card h3 { font-size: 16px; font-weight: 500; margin-bottom: 4px; }
+  .article-card p { font-size: 13px; color: var(--text-muted); }
+
+  .cta-section { background: linear-gradient(135deg, #5A0D18 0%, #8B1A2B 50%, #6B1220 100%); color: #fff; padding: 52px 24px 40px; text-align: center; }
+  .cta-section::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); opacity: 0.4; }
+  .cta-section h2 { font-size: 22px; font-weight: 600; margin-bottom: 4px; letter-spacing: 1px; }
+  .cta-section .cta-sub { font-size: 14px; color: rgba(255,255,255,0.6); margin-bottom: 24px; }
+
+  .qr-card { display: inline-block; background: var(--white); padding: 10px; border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,0.2); }
+  .qr-card img { display: block; width: 180px; height: 180px; border-radius: 6px; }
+  .qr-hint { font-size: 11px; color: rgba(255,255,255,0.35); margin-top: 12px; }
+
+  .footer { text-align: center; padding: 24px 20px; font-size: 10px; color: #999; background: #F0EFEB; }
+
+  .platforms { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 24px; }
+  .platform-tag { background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.5); padding: 5px 12px; border-radius: 20px; font-size: 11px; border: 1px solid rgba(255,255,255,0.1); }
+
+  @media (max-width: 480px) {
+    .belief-grid { grid-template-columns: 1fr; }
+    .hero .brand { font-size: 26px; letter-spacing: 4px; }
+    .hero { padding: 48px 20px 40px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="brand">双木有森</div>
+  <div class="brand-line"></div>
+  <div class="brand-sub">SHUANGMU CAPITAL NOTES</div>
+  <div class="slogan">不猜涨跌，只管穿越</div>
+</div>
+
+<div class="container">
+
+  <div class="section">
+    <div class="section-label">关于</div>
+    <div class="about-text">
+      <p>这家伙很懒，没留什么介绍……</p>
+      <p>因为时间都花在每天拆策略、找超额、写笔记上了，</p>
+      <p>如果你也在雕琢投资的圣杯，我们大概率能聊到一块去。</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">我信什么</div>
+    <div class="belief-grid">
+      <div class="belief-item">
+        <div class="icon">〄</div>
+        <h3>不要择时</h3>
+        <p>没人能持续预测市场。与其猜涨跌，不如构建一个不需要预测的组合。</p>
+      </div>
+      <div class="belief-item">
+        <div class="icon">⟐</div>
+        <h3>先问风险</h3>
+        <p>别问赚多少，先问亏多少。控制住回撤，收益自然来。</p>
+      </div>
+      <div class="belief-item">
+        <div class="icon">❖</div>
+        <h3>真正的分散</h3>
+        <p>买10只股票不叫分散。持有一揽子低相关资产，才叫分散。</p>
+      </div>
+      <div class="belief-item">
+        <div class="icon">◈</div>
+        <h3>穿越周期</h3>
+        <p>经济有四季。好组合不需要猜季节，四季都有收成。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">精选文章</div>
+    <div class="article-list">
+      <div class="article-card"><a href="articles/1.html">
+        <span class="article-tag tag-core">核心认知</span>
+        <h3>10年全正收益，是怎么做到的</h3>
+        <p>有一种策略过去10年每年都是正收益。这不是运气，是数学。</p>
+      </a></div>
+      <div class="article-card"><a href="articles/2.html">
+        <span class="article-tag tag-method">方法论</span>
+        <h3>别问能赚多少，先问能亏多少</h3>
+        <p>大多数人的投资框架里只有收益，没有风险。这才是亏钱的根本原因。</p>
+      </a></div>
+      <div class="article-card"><a href="articles/3.html">
+        <span class="article-tag tag-method">方法论</span>
+        <h3>90%的收益来自资产配置，不是选股</h3>
+        <p>你花90%的时间选股，但选股只贡献10%的收益。</p>
+      </a></div>
+      <div class="article-card"><a href="articles/4.html">
+        <span class="article-tag tag-market">市场观察</span>
+        <h3>你的组合里有多少资产跟A股不相关？</h3>
+        <p>如果答案是没有，本质上在赌经济永远向上。</p>
+      </a></div>
+    </div>
+  </div>
+
+</div>
+
+<div class="cta-section">
+  <h2>觉得有共鸣？聊聊</h2>
+  <p class="cta-sub">扫码加微信</p>
+
+  <div class="qr-card">
+    <img src="qr-wechat.png" alt="微信二维码" />
+  </div>
+  <p class="qr-hint">长按保存图片，微信扫码</p>
+
+  <div class="platforms">
+    <span class="platform-tag">公众号</span>
+    <span class="platform-tag">视频号</span>
+    <span class="platform-tag">雪球</span>
+    <span class="platform-tag">小红书</span>
+    <span class="platform-tag">抖音</span>
+    <span class="platform-tag">知乎</span>
+  </div>
+</div>
+
+<div class="footer">
+  <p>内容仅为个人投资研究笔记，不构成任何投资建议</p>
+  <p>市场有风险，投资需谨慎</p>
+</div>
+
+</body>
+</html>

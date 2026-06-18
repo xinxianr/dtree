@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>你的组合里有多少资产跟A股不相关 — 双木有森</title>
+<style>
+:root { --red: #9B1B30; --red-light: #FDF2F3; --gold: #C9A84C; --bg: #FAFAF7; --text: #2C2C2A; --muted: #888; --card: #FFFFFF; }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family: -apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',serif; background:var(--bg); color:var(--text); line-height:1.85; }
+article { max-width:700px; margin:0 auto; padding:48px 20px 60px; }
+h1 { font-size:22px; font-weight:700; margin-bottom:8px; }
+.date { font-size:13px; color:var(--muted); margin-bottom:32px; }
+p { font-size:15px; margin-bottom:16px; color:#444; }
+h2 { font-size:17px; font-weight:600; margin:32px 0 12px; }
+hr { border:none; border-top:1px solid #EBE8E0; margin:32px 0; }
+.footer-text { font-size:12px; color:var(--muted); margin-top:40px; padding-top:20px; border-top:1px solid #EBE8E0; }
+.footer-text a { color:var(--red); text-decoration:none; }
+.back { font-size:13px; color:var(--red); text-decoration:none; display:inline-block; margin-bottom:24px; }
+
+.simulator { background:var(--card); border-radius:12px; padding:24px 20px; margin:24px 0; box-shadow:0 1px 3px rgba(0,0,0,0.05); border:1px solid #EBE8E0; }
+.sim-title { font-size:15px; font-weight:600; margin-bottom:4px; }
+.sim-sub { font-size:12px; color:var(--muted); margin-bottom:20px; }
+
+.heatmap-wrap { overflow-x:auto; -webkit-overflow-scrolling:touch; }
+.heatmap { display:inline-grid; gap:3px; grid-template-columns:80px repeat(6,64px); grid-template-rows:auto repeat(6,48px); margin-bottom:12px; }
+.heatmap-cell { border-radius:6px; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:600; cursor:pointer; transition:transform 0.15s,box-shadow 0.15s; position:relative; }
+.heatmap-cell:hover { transform:scale(1.08); box-shadow:0 2px 8px rgba(0,0,0,0.12); z-index:2; }
+.heatmap-label { font-size:11px; color:var(--muted); justify-content:flex-start; padding-left:8px; cursor:default; background:transparent !important; font-weight:400; }
+.heatmap-label:hover { transform:none; box-shadow:none; }
+.heatmap-corner { grid-column:1; grid-row:1; }
+.cell-null { background:#F5F5F1 !important; color:#ccc; cursor:default; }
+.cell-null:hover { transform:none; box-shadow:none; }
+
+.detail-panel { background:var(--bg); border-radius:8px; padding:16px; margin-top:16px; display:none; }
+.detail-panel.show { display:block; }
+.detail-header { font-size:13px; font-weight:600; margin-bottom:8px; color:var(--text); }
+.detail-body { font-size:13px; color:#555; line-height:1.7; }
+.detail-close { float:right; background:none; border:none; font-size:16px; cursor:pointer; color:var(--muted); padding:2px 6px; }
+.detail-close:hover { color:var(--red); }
+
+.legend { display:flex; align-items:center; gap:8px; margin-bottom:16px; font-size:11px; color:var(--muted); }
+.legend-bar { width:120px; height:10px; border-radius:5px; background:linear-gradient(to right,#3B6D11,#F5E6A3,#FDF2F3,var(--red)); }
+.legend-range { display:flex; justify-content:space-between; width:120px; font-size:9px; }
+
+.insight-box { background:var(--red-light); border-left:3px solid var(--red); padding:12px 16px; border-radius:0 8px 8px 0; margin-top:16px; font-size:13px; color:var(--text); line-height:1.7; }
+
+@media (max-width:480px) {
+  .heatmap { grid-template-columns:70px repeat(6,52px); grid-template-rows:auto repeat(6,42px); }
+  .heatmap-cell { font-size:10px; border-radius:4px; }
+  .heatmap-label { font-size:10px; }
+  .simulator { padding:16px 14px; }
+}
+</style>
+</head>
+<body>
+<article>
+<a class="back" href="../">← 双木有森</a>
+<h1>你的组合里有多少资产跟A股不相关？</h1>
+<p class="date">双木有森 · 投资研究笔记</p>
+
+<p>问你一个问题：你的投资组合里，有多少钱跟A股的相关性低于0.3？</p>
+<p>如果你的答案是"没有"或者"不知道"——先别急着往下看，想一分钟。</p>
+
+<hr>
+
+<h2>相关性是什么，用一句话说清楚</h2>
+<p>相关性是一个从-1到1的数字。</p>
+<p>1表示完全同步——股票A涨你也涨，股票A跌你也跌。0表示完全没有关系——你走你的，我走我的。-1表示完全相反——你涨我跌，你跌我涨。</p>
+<p>大部分人的投资组合，相关性全在0.7以上。</p>
+<p>什么意思？意味着大盘跌10%，你的组合差不多也跌7%。你以为分散了，实际上没有。</p>
+
+<hr>
+
+<h2>自己看一眼这张热力图</h2>
+<p>下面是主要资产类别过去几年间的相关性矩阵。红色的格子越多，说明你持仓的资产越像"同一只股票"。点任一格子看详细说明。</p>
+
+<!-- Interactive: Correlation Heatmap -->
+<div class="simulator">
+  <div class="sim-title">资产相关性热力图</div>
+  <div class="sim-sub">颜色越深红 → 相关性越高（同涨同跌）。越接近绿色 → 相关性越低或为负（此消彼长）。点击任意格查看解读。</div>
+
+  <div class="legend">
+    <span>负相关/不相关</span>
+    <span>
+      <div class="legend-bar"></div>
+      <div class="legend-range"><span>-1.0</span><span>0</span><span>+1.0</span></div>
+    </span>
+    <span>高度正相关</span>
+  </div>
+
+  <div class="heatmap-wrap">
+    <div class="heatmap" id="heatmap"></div>
+  </div>
+
+  <div class="detail-panel" id="detailPanel">
+    <button class="detail-close" onclick="document.getElementById('detailPanel').classList.remove('show')">✕</button>
+    <div class="detail-header" id="detailHeader"></div>
+    <div class="detail-body" id="detailBody"></div>
+  </div>
+
+  <div class="insight-box" id="heatmapInsight">
+    💡 <b>沪深300 和 中证500 的相关性高达 0.82。</b> 如果你同时持有这两类基金或 ETF，本质上是在押同一个方向。真正能分散风险的资产是<b>利率债（-0.31）</b>——它跟 A 股几乎反着走。
+  </div>
+</div>
+
+<script>
+(function(){
+  const assets = ['沪深300','中证500','利率债','信用债','黄金','商品CTA'];
+  const matrix = [
+    [1.00, 0.82,-0.31, 0.05, 0.12, 0.28],
+    [0.82, 1.00,-0.25, 0.10, 0.18, 0.35],
+   [-0.31,-0.25, 1.00, 0.62, 0.08,-0.05],
+    [0.05, 0.10, 0.62, 1.00, 0.15, 0.08],
+    [0.12, 0.18, 0.08, 0.15, 1.00, 0.22],
+    [0.28, 0.35,-0.05, 0.08, 0.22, 1.00]
+  ];
+  const insights = {
+    '0-0': '你和自己的相关性必然是 1.00。',
+    '0-1': '两个 A 股宽基指数，相关性高达 0.82。持有这两个不等于分散，只是换了包装的同一碗饭。',
+    '0-2': '利率债与沪深300负相关(-0.31)——股市跌的时候债市往往涨。这是组合里天然的减震器。',
+    '0-3': '信用债与沪深300几乎不相关(0.05)。信用债的走势更多取决于企业信用状况而非股市涨跌。',
+    '0-4': '黄金与沪深300相关性很低(0.12)。黄金有自己的驱动因素（通胀、避险、美元），几乎不受A股影响。',
+    '0-5': '商品CTA与沪深300有一定正相关(0.28)，但不算强。CTA策略的部分收益来自商品价格趋势，与股市重叠有限。',
+    '1-0': '中证500与沪深300相关性0.82——同涨同跌是常态。持有这两个不等于分散。',
+    '1-1': '你和自己的相关性必然是 1.00。',
+    '1-2': '利率债与中证500负相关(-0.25)——债市涨的时候中小盘股往往在跌，反之亦然。',
+    '1-3': '信用债与中证500几乎不相关(0.10)。企业信用和中小盘股走势分属不同逻辑。',
+    '1-4': '黄金与中证500相关性很低(0.18)。黄金是避险资产，中证500是风险资产，天然低相关。',
+    '1-5': '商品CTA与中证500相关性0.35——中等偏低，仍有一定程度的同向波动。',
+    '2-0': '利率债与沪深300负相关(-0.31)——这是整张表中最有价值的对冲关系。股票跌、债券涨，你的组合不会同时失血。',
+    '2-1': '利率债与中证500负相关(-0.25)——同样的对冲逻辑适用于中小盘。持有利率债就是在为股市的雨天准备伞。',
+    '2-2': '你和自己的相关性必然是 1.00。',
+    '2-3': '利率债和信用债相关性0.62——它们都受利率环境驱动，相关但不完全相同。利率债更纯，信用债还包含企业信用风险。',
+    '2-4': '利率债与黄金几乎不相关(0.08)——两者都是避险资产，但驱动因素不同。利率看货币政策，黄金看通胀和地缘。',
+    '2-5': '利率债与商品CTA几乎不相关(-0.05)——这是表里第二个接近零的组合。两者完全独立。',
+    '3-0': '信用债与沪深300几乎不相关(0.05)——如果你不想持有利率债（觉得收益太低），信用债也是降低A股相关性的选择。',
+    '3-1': '信用债与中证500相关性仅0.10——中小盘投资者想要分散风险，信用债比配置大盘股更有效。',
+    '3-2': '与利率债相关性0.62——两者同受利率周期影响，但信用债额外承担了企业信用风险。',
+    '3-3': '你和自己的相关性必然是 1.00。',
+    '3-4': '黄金与信用债几乎不相关(0.15)——加上这两类资产，你的组合就有三个核心驱动因素了。',
+    '3-5': '商品CTA与信用债几乎不相关(0.08)——完全不同的驱动逻辑，天然互补。',
+    '4-0': '黄金与沪深300几乎不相关(0.12)——如果你满仓A股，配一点黄金是降低组合相关性最快的方式。',
+    '4-1': '黄金与中证500相关性很低(0.18)——中小盘波动更大，黄金的避险属性对冲效果更好。',
+    '4-2': '与利率债不相干(0.08)——两者齐涨齐跌的时候极少见。一个看央行，一个看世界局势。',
+    '4-3': '与信用债低相关(0.15)——可以同时持有，不会相互抵消也不会同时踩雷。',
+    '4-4': '你和自己的相关性必然是 1.00。',
+    '4-5': '黄金与商品CTA有一定正相关(0.22)——两者都受大宗商品价格影响，但不完全同步。',
+    '5-0': '商品CTA与沪深300相关性0.28——CTA策略的部分收益与商品价格相关，而商品与股市受不同因素驱动。',
+    '5-1': '商品CTA与中证500相关性0.35——中等偏低，但仍有一定同向波动。',
+    '5-2': '与利率债几乎不相关(-0.05)——商品和利率走势很少重叠，是互补性很强的两类资产。',
+    '5-3': '与信用债不相干(0.08)——不同资产类别，不同定价逻辑。',
+    '5-4': '与黄金有一定相关(0.22)——两者都受益于商品价格上涨周期。',
+    '5-5': '你和自己的相关性必然是 1.00。'
+  };
+
+  function getColor(v){
+    if(v >= 0.7) return {bg:'#9B1B30',fg:'#fff'};
+    if(v >= 0.4) return {bg:'#C94A5A',fg:'#fff'};
+    if(v >= 0.1) return {bg:'#F5D6A0',fg:'#5A3A0B'};
+    if(v >= -0.1) return {bg:'#E8ECD8',fg:'#3B5A10'};
+    if(v >= -0.3) return {bg:'#B8CF96',fg:'#2B4A08'};
+    return {bg:'#688C38',fg:'#fff'};
+  }
+
+  const heatmap = document.getElementById('heatmap');
+  const panel = document.getElementById('detailPanel');
+  const dHead = document.getElementById('detailHeader');
+  const dBody = document.getElementById('detailBody');
+  const hint = document.getElementById('heatmapInsight');
+
+  // Build grid
+  let html = '<div class="heatmap-cell heatmap-label heatmap-corner"></div>';
+  for(let j=0;j<6;j++){
+    html += '<div class="heatmap-cell heatmap-label" style="grid-column:'+(j+2)+';grid-row:1">'+assets[j]+'</div>';
+  }
+  for(let i=0;i<6;i++){
+    html += '<div class="heatmap-cell heatmap-label" style="grid-column:1;grid-row:'+(i+2)+'">'+assets[i]+'</div>';
+    for(let j=0;j<6;j++){
+      const v = matrix[i][j];
+      if(i===j){
+        html += '<div class="heatmap-cell cell-null" style="grid-column:'+(j+2)+';grid-row:'+(i+2)+'">·</div>';
+      } else {
+        const c = getColor(v);
+        html += '<div class="heatmap-cell" style="grid-column:'+(j+2)+';grid-row:'+(i+2)+';background:'+c.bg+';color:'+c.fg+'" data-i="'+i+'" data-j="'+j+'">'+v.toFixed(2)+'</div>';
+      }
+    }
+  }
+  heatmap.innerHTML = html;
+
+  heatmap.addEventListener('click',function(e){
+    const cell = e.target.closest('.heatmap-cell');
+    if(!cell || cell.classList.contains('cell-null') || cell.classList.contains('heatmap-label')) return;
+    const i = parseInt(cell.dataset.i), j = parseInt(cell.dataset.j);
+    const v = matrix[i][j];
+    const key = i+'-'+j;
+    dHead.innerHTML = '<b>'+assets[i]+'</b> ↔ <b>'+assets[j]+'</b><span style="color:var(--muted);font-size:12px;margin-left:8px">相关性: '+v.toFixed(2)+'</span>';
+    dBody.innerHTML = '<p>'+insights[key]+'</p>';
+    panel.classList.add('show');
+    panel.scrollIntoView({behavior:'smooth',block:'nearest'});
+  });
+
+  // Default insight
+  function defaultInsight(){
+    let highCount = 0, negCount = 0;
+    // Count high correlations with 沪深300 (index 0)
+    for(let j=1;j<6;j++){
+      if(matrix[0][j] > 0.5) highCount++;
+      if(matrix[0][j] < 0) negCount++;
+    }
+    const negAssets = assets.filter((_,j)=>matrix[0][j]<0).join('、');
+    hint.innerHTML = '💡 <b>沪深300与中证500相关性高达0.82，</b>与信用债几乎不相关(0.05)，与利率债<b>负相关(-0.31)</b>。<br>你的组合里如果全是红色格子的资产，本质上是在赌同一个方向。<br><small style="color:var(--muted)">点击任意格查看该对资产的详细解读 ↓</small>';
+  }
+  defaultInsight();
+})();
+</script>
+
+<hr>
+
+<h2>我见过最典型的组合</h2>
+<p>一个朋友，金融行业高管，收入不低。他的投资是这样的：</p>
+<p>60%买了主动管理型股票基金，20%买了几个知名私募——全是股票多头策略，10%买了点指数基金，10%现金。</p>
+<p>看起来很健康。但他自己做了个回测——2022年，这个组合整体跌了18%。</p>
+<p>他以为买了四个东西，其实就是买了一个东西：A股。</p>
+<p>问题不在他选的基金好不好。问题在于这些基金之间相关性太高了。行业不同、风格不同，但都是做多做股票——本质上是押同一个方向。</p>
+<p>我跟他聊完，他说了一句话我印象很深："我研究了三年怎么选基金，从来没想过这个。"</p>
+
+<hr>
+
+<h2>什么样算真正的分散</h2>
+<p>真正的分散不是买不同的产品，是买不同类别的资产。</p>
+<p>大致的框架是三类：股票、利率债、商品。</p>
+<p>它们之间的相关性天然不高。</p>
+<p>股票需要经济好。利率债需要经济差或者降息。商品需要通胀。</p>
+<p>三个不同的驱动力，各自在不同的市场环境下发挥作用。</p>
+<p>你只要把这三样配在一起，就算某类在跌，其他两类大概率在涨或者持平。组合整体的波动会比你想象的低很多。</p>
+
+<hr>
+
+<h2>怎么解决</h2>
+<p>不需要大动。先拿出一部分金融资产，配到跟A股低相关的地方。</p>
+<p>不一定是债券。有可能是黄金，有可能是商品CTA策略，也有可能是多资产全天候策略。</p>
+<p>重点是相关性要低。不是那个东西涨得多好，是它跟A股的走势是不是各走各的。</p>
+<p>这个道理不算高深，但愿意去做的人很少。因为大多数人被"涨幅"这个数字吸引走了注意力，很少人回头看相关性的那张表。</p>
+<p>但相关性才是决定你整体亏多少的核心变量。</p>
+
+<div class="footer-text">
+<p>以上为个人研究笔记，不构成投资建议。</p>
+<p>想知道怎么算相关性、怎么构建低相关组合？扫码加微信聊聊。</p>
+<p><a href="../">回到主页</a></p>
+</div>
+</article>
+</body>
+</html>

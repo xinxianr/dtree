@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>90%的收益来自资产配置，不是选股 — 双木有森</title>
+<style>
+:root { --red: #9B1B30; --red-light: #FDF2F3; --gold: #C9A84C; --bg: #FAFAF7; --text: #2C2C2A; --muted: #888; --card: #FFFFFF; }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family: -apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',serif; background:var(--bg); color:var(--text); line-height:1.85; }
+article { max-width:700px; margin:0 auto; padding:48px 20px 60px; }
+h1 { font-size:22px; font-weight:700; margin-bottom:8px; }
+.date { font-size:13px; color:var(--muted); margin-bottom:32px; }
+p { font-size:15px; margin-bottom:16px; color:#444; }
+h2 { font-size:17px; font-weight:600; margin:32px 0 12px; }
+hr { border:none; border-top:1px solid #EBE8E0; margin:32px 0; }
+.footer-text { font-size:12px; color:var(--muted); margin-top:40px; padding-top:20px; border-top:1px solid #EBE8E0; }
+.footer-text a { color:var(--red); text-decoration:none; }
+.back { font-size:13px; color:var(--red); text-decoration:none; display:inline-block; margin-bottom:24px; }
+
+/* Interactive Simulator */
+.simulator { background:var(--card); border-radius:12px; padding:24px 20px; margin:24px 0; box-shadow:0 1px 3px rgba(0,0,0,0.05); border:1px solid #EBE8E0; }
+.sim-title { font-size:15px; font-weight:600; margin-bottom:4px; color:var(--text); }
+.sim-sub { font-size:12px; color:var(--muted); margin-bottom:20px; }
+.strategy-tabs { display:flex; gap:8px; margin-bottom:20px; flex-wrap:wrap; }
+.strategy-btn { flex:1; min-width:80px; padding:10px 12px; border:1.5px solid #DDD; border-radius:8px; background:var(--card); cursor:pointer; text-align:center; font-size:13px; transition:all 0.2s; font-family:inherit; }
+.strategy-btn:hover { border-color:var(--red); background:var(--red-light); }
+.strategy-btn.active { border-color:var(--red); background:var(--red-light); color:var(--red); font-weight:600; }
+.strategy-btn .alloc { display:block; font-size:11px; color:var(--muted); margin-top:2px; }
+.chart-wrap { position:relative; width:100%; height:320px; margin-bottom:20px; }
+.chart-wrap canvas { width:100% !important; height:100% !important; }
+.metrics { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+.metric-card { text-align:center; padding:14px 8px; border-radius:8px; background:var(--bg); }
+.metric-label { font-size:11px; color:var(--muted); margin-bottom:4px; }
+.metric-value { font-size:20px; font-weight:700; color:var(--text); }
+.metric-card.highlight { background:var(--red-light); }
+.metric-card.highlight .metric-value { color:var(--red); }
+.custom-row { margin-top:16px; padding-top:16px; border-top:1px solid #EBE8E0; display:flex; gap:12px; align-items:flex-end; flex-wrap:wrap; }
+.custom-row label { font-size:12px; color:var(--muted); display:flex; flex-direction:column; gap:4px; flex:1; min-width:70px; }
+.custom-row input[type=range] { width:100%; accent-color:var(--red); }
+.custom-row .slider-val { font-size:13px; font-weight:600; text-align:center; }
+.custom-row .apply-btn { padding:8px 20px; background:var(--red); color:#fff; border:none; border-radius:6px; cursor:pointer; font-size:13px; font-family:inherit; font-weight:500; }
+.custom-row .apply-btn:hover { opacity:0.9; }
+.custom-row .custom-sum { color:var(--muted); font-size:11px; text-align:center; min-width:50px; }
+
+@media (max-width:480px) {
+  .simulator { padding:16px 14px; }
+  .metrics { grid-template-columns:repeat(3,1fr); gap:8px; }
+  .metric-value { font-size:17px; }
+  .strategy-btn { font-size:12px; padding:8px 8px; }
+  .chart-wrap { height:260px; }
+}
+</style>
+</head>
+<body>
+<article>
+<a class="back" href="../">← 双木有森</a>
+<h1>90%的收益来自资产配置，不是选股</h1>
+<p class="date">双木有森 · 投资研究笔记</p>
+
+<p>这个标题可能会得罪不少选股的人。先说清楚，我不是说选股不重要。我是说，你花在选股上的时间，可能用错了地方。</p>
+
+<hr>
+
+<h2>一个著名的研究</h2>
+<p>1986年，三位学者研究了91只大型养老金在10年间的收益来源。结论是：资产配置解释了90%以上的收益波动。选股和择时加起来，不到10%。</p>
+<p>这不是什么新鲜的理论。几十年了，数据一直在重复同一个结论。但你看现在的基金讨论区，99%的人在聊"哪个基金经理厉害""哪个赛道好"——几乎没人在聊"你的资产是怎么配的"。</p>
+<p>坦白讲，这有点荒诞。</p>
+
+<hr>
+
+<h2>选股为什么看着重要、实际上没那么重要</h2>
+<p>三个原因。</p>
+<p>第一，股票之间的相关性比你想象的高。</p>
+<p>很多人觉得自己分散了——买了科技股、消费股、金融股，觉得行业不同就是分散了。但真正的大盘暴跌来的时候，这些股票几乎都是同涨同跌。相关性能到0.8甚至更高。</p>
+<p>你以为是三只不同的股票，其实就是一只。</p>
+<p>第二，选对股票的概率比你想象的低。</p>
+<p>这不用多解释。你自己翻一下过去三年的选股记录，对了几次、错了几次，心里有数。</p>
+<p>不是能力问题。是运气成分太大了。</p>
+<p>第三，选股解决不了系统性风险。</p>
+<p>经济周期、流动性、政策变化——这些东西不是靠选股能躲过去的。你再会选股，2018年也跑不掉。</p>
+
+<hr>
+
+<h2>资产配置解决的是什么</h2>
+<p>资产配置的思路很简单：找到低相关的资产，组合在一起。</p>
+<p>什么叫低相关？就是A跌的时候B不一定跌，甚至可能涨。</p>
+<p>典型的组合是：股票、债券、商品。</p>
+<p>经济好的时候股票涨，经济差的时候债券涨，通胀高的时候商品涨。你只要把它们按合理的比例配在一起，不管经济往哪个方向走，组合里总有东西在赚钱。</p>
+<p>这不是择时。你不需要猜明天是晴天还是雨天。这是配置。</p>
+
+<hr>
+
+<h2>别只看文字，自己动手试试</h2>
+<p>下面放了三种方案的对比，数据基于实际资产类别过去10年的表现。你可以来回切换，看懂了就明白资产配置在干什么。</p>
+
+<!-- Interactive Simulator -->
+<div class="simulator">
+  <div class="sim-title">配置对比模拟器</div>
+  <div class="sim-sub">拖动下方三个方案，对比不同配置在过去10年的表现。也可在底部自定义比例。</div>
+
+  <div class="strategy-tabs" id="strategyTabs">
+    <button class="strategy-btn active" data-key="conservative">保守型<span class="alloc">债70/股10/金20</span></button>
+    <button class="strategy-btn" data-key="balanced">均衡型<span class="alloc">债40/股40/金20</span></button>
+    <button class="strategy-btn" data-key="aggressive">进取型<span class="alloc">债10/股80/金10</span></button>
+  </div>
+
+  <div class="chart-wrap"><canvas id="navChart"></canvas></div>
+
+  <div class="metrics" id="metrics">
+    <div class="metric-card highlight"><div class="metric-label">累计收益</div><div class="metric-value" id="mCum">--</div></div>
+    <div class="metric-card"><div class="metric-label">最大回撤</div><div class="metric-value" id="mDD">--</div></div>
+    <div class="metric-card"><div class="metric-label">年化收益</div><div class="metric-value" id="mAnn">--</div></div>
+  </div>
+
+  <div class="custom-row">
+    <label>债券<input type="range" min="0" max="100" value="80" id="bondSlider"><span class="slider-val" id="bondVal">80%</span></label>
+    <label>股票<input type="range" min="0" max="100" value="10" id="stockSlider"><span class="slider-val" id="stockVal">10%</span></label>
+    <label>黄金<input type="range" min="0" max="100" value="10" id="commSlider"><span class="slider-val" id="commVal">10%</span></label>
+    <span class="custom-sum" id="sumCheck">合计:100%</span>
+    <button class="apply-btn" id="applyBtn">应用自定义</button>
+  </div>
+</div>
+
+<p>看到没？同样的市场，不同的配置，完全不同的结果。</p>
+<p>保守型：曲线几乎一路向上，回撤不到2%，年化超过6%。适合把本金安全放在第一位的人。</p>
+<p>进取型：波动剧烈，最大回撤超过30%——2018年账户直接腰斩三分之一，你还能淡定吗？</p>
+<p>而配置的意义在于：你不是在"多赚"和"少亏"之间做选择。你可以找到适合自己的那个点。</p>
+
+<hr>
+
+<h2>少花时间选股，多花时间想怎么配</h2>
+<p>我不是叫你别选股。我是说，如果你花在研究A股下一只翻倍股上的时间，拿出一半来研究怎么分配股票、债券、商品的比例——结果可能会很不一样。</p>
+<p>大多数人的问题不是选股能力不够，是压根没有资产配置的概念。</p>
+
+<div class="footer-text">
+<p>以上为个人研究笔记，不构成投资建议。</p>
+<p>对资产配置有想法的，扫码加微信聊聊。</p>
+<p><a href="../">回到主页</a></p>
+</div>
+</article>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<script>
+(async function(){
+  const resp = await fetch('../data/backtest.json');
+  const data = await resp.json();
+  const strategies = data.strategies;
+  const summary = data.summary;
+  const labels = data.labels;
+  let activeKey = 'conservative';
+  let chart;
+
+  const colors = {
+    conservative: { bg:'rgba(155,27,48,0.08)', line:'#9B1B30' },
+    balanced:     { bg:'rgba(201,168,76,0.10)', line:'#C9A84C' },
+    aggressive:   { bg:'rgba(136,136,136,0.06)', line:'#555' },
+    custom:       { bg:'rgba(59,109,17,0.08)', line:'#3B6D11' }
+  };
+
+  function initChart(){
+    const ctx = document.getElementById('navChart').getContext('2d');
+    chart = new Chart(ctx, {
+      type:'line',
+      data:{
+        labels:labels,
+        datasets:[]
+      },
+      options:{
+        responsive:true,
+        maintainAspectRatio:false,
+        interaction:{mode:'index',intersect:false},
+        plugins:{
+          legend:{display:true,position:'bottom',labels:{usePointStyle:true,boxWidth:8,padding:16,font:{size:11},color:'#888'}},
+          tooltip:{callbacks:{label:function(c){return c.dataset.label+': '+(c.raw*100-100).toFixed(1)+'%'}}}
+        },
+        scales:{
+          x:{ticks:{maxTicksLimit:12,font:{size:10},color:'#aaa'},grid:{display:false}},
+          y:{ticks:{callback:function(v){return ((v-1)*100).toFixed(0)+'%';},font:{size:10},color:'#aaa'},grid:{color:'#f0f0f0'}}
+        }
+      }
+    });
+  }
+  initChart();
+
+  function setAllDatasets(key){
+    chart.data.datasets = [];
+    for(const k of ['conservative','balanced','aggressive']){
+      const s = strategies[k];
+      chart.data.datasets.push({
+        label:s.name+' ('+s.alloc+')',
+        data:s.nav,
+        borderColor:k===key?colors[k].line:colors[k].line+'66',
+        backgroundColor:colors[k].bg,
+        borderWidth:k===key?2.5:1,
+        pointRadius:0,
+        tension:0.15,
+        fill:false
+      });
+    }
+    chart.update();
+    updateMetrics(key);
+  }
+
+  function updateMetrics(key){
+    const s = summary[key];
+    document.getElementById('mCum').textContent = s.cumulative;
+    document.getElementById('mDD').textContent = s.maxDrawdown;
+    document.getElementById('mAnn').textContent = s.annualized;
+    document.querySelectorAll('.metric-card').forEach(c=>c.classList.remove('highlight'));
+    document.getElementById('mCum').parentElement.classList.add('highlight');
+
+    document.querySelectorAll('.strategy-btn').forEach(b=>b.classList.remove('active'));
+    document.querySelector('[data-key="'+key+'"]').classList.add('active');
+    activeKey = key;
+  }
+
+  document.getElementById('strategyTabs').addEventListener('click',function(e){
+    const btn = e.target.closest('.strategy-btn');
+    if(!btn) return;
+    const key = btn.dataset.key;
+    setAllDatasets(key);
+  });
+
+  setAllDatasets('conservative');
+
+  const bondS = document.getElementById('bondSlider');
+  const stockS = document.getElementById('stockSlider');
+  const commS = document.getElementById('commSlider');
+  const bondV = document.getElementById('bondVal');
+  const stockV = document.getElementById('stockVal');
+  const commV = document.getElementById('commVal');
+  const sumCheck = document.getElementById('sumCheck');
+
+  function updateSliders(){
+    const b=parseInt(bondS.value), s=parseInt(stockS.value), c=parseInt(commS.value);
+    bondV.textContent=b+'%'; stockV.textContent=s+'%'; commV.textContent=c+'%';
+    const sum=b+s+c;
+    sumCheck.textContent='合计:'+sum+'%';
+    sumCheck.style.color=sum===100?'#3B6D11':'var(--red)';
+    document.getElementById('applyBtn').disabled=(sum!==100);
+  }
+
+  bondS.addEventListener('input',updateSliders);
+  stockS.addEventListener('input',updateSliders);
+  commS.addEventListener('input',updateSliders);
+  updateSliders();
+
+  document.getElementById('applyBtn').addEventListener('click',function(){
+    const b=parseInt(bondS.value), s=parseInt(stockS.value), c=parseInt(commS.value);
+    if(b+s+c!==100) return;
+
+    // Use real individual asset NAVs from backtest data
+    const bondNav = data.assets.bond.nav;
+    const stockNav = data.assets.stock.nav;
+    const goldNav = data.assets.gold.nav;
+
+    const customNav = bondNav.map((_,i)=>bondNav[i]*(b/100)+stockNav[i]*(s/100)+goldNav[i]*(c/100));
+
+    // Remove old custom dataset
+    chart.data.datasets = chart.data.datasets.filter(d=>d.label!=='自定义');
+    chart.data.datasets.push({
+      label:'自定义 (债'+b+'/股'+s+'/金'+c+')',
+      data:customNav,
+      borderColor:colors.custom.line,
+      backgroundColor:colors.custom.bg,
+      borderWidth:2.5,
+      borderDash:[5,3],
+      pointRadius:0,
+      tension:0.15,
+      fill:false
+    });
+    chart.update();
+
+    // Update metrics
+    const cum = ((customNav[customNav.length-1]-1)*100).toFixed(1);
+    let peak=1, maxDD=0;
+    for(const v of customNav){ if(v>peak) peak=v; const dd=(v/peak-1)*100; if(dd<maxDD) maxDD=dd; }
+    const yrs = customNav.length/12;
+    const annual = (Math.pow(customNav[customNav.length-1],1/yrs)-1)*100;
+
+    document.getElementById('mCum').textContent = (cum>0?'+':'')+cum+'%';
+    document.getElementById('mDD').textContent = maxDD.toFixed(1)+'%';
+    document.getElementById('mAnn').textContent = annual.toFixed(1)+'%';
+    document.querySelectorAll('.metric-card').forEach(c=>c.classList.remove('highlight'));
+    document.getElementById('mCum').parentElement.classList.add('highlight');
+
+    document.querySelectorAll('.strategy-btn').forEach(b=>b.classList.remove('active'));
+  });
+})();
+</script>
+</body>
+</html>
